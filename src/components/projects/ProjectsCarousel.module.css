@@ -1,0 +1,120 @@
+.carousel {
+  display: grid;
+  /* minmax(0, …): impede que as abas (sem quebra) alarguem a coluna além da tela */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* Abas com o nome de cada projeto; rolam na horizontal em telas estreitas */
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 3px;
+  overflow-x: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: var(--color-surface);
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabs {
+    scroll-behavior: smooth;
+  }
+}
+
+.tab {
+  flex: none;
+  min-height: 2.5rem;
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-ink);
+}
+
+.tabActive {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.tabActive:hover {
+  color: var(--color-paper);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stepButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stepButton:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.counter {
+  min-width: 4.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+/* Janela que mostra um slide por vez; mantém a rolagem vertical no toque */
+.viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  transition: height 450ms var(--ease-out);
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 550ms var(--ease-out);
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stepper {
+    justify-content: space-between;
+  }
+}

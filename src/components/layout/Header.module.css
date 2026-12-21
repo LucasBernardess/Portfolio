@@ -1,0 +1,158 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  width: min(100% - 2 * var(--gutter), var(--content-width));
+  height: var(--header-height);
+  margin-inline: auto;
+}
+
+/* Link de acessibilidade: aparece só ao receber foco pelo teclado */
+.skipLink {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: var(--text-md);
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.navLink {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Seção visível no momento: sublinhado grosso, como uma aba ativa */
+.navLink[aria-current='true'] {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.menuButton {
+  display: none;
+}
+
+/* Tema e idioma, lado a lado */
+.preferences {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Até 68rem o menu completo não cabe ao lado do nome e das preferências: vira recolhível */
+@media (max-width: 68rem) {
+  .menuButton {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: auto;
+    min-height: 2.5rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    margin: 0;
+    padding: var(--space-3) var(--gutter) var(--space-5);
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-rule);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .navOpen {
+    display: block;
+  }
+
+  .navList {
+    flex-direction: column;
+  }
+
+  .navLink {
+    padding: var(--space-3) 0;
+    font-size: var(--text-md);
+  }
+}
+
+/* Celulares: o menu vira só ícone e o nome quebra em duas linhas, se preciso */
+@media (max-width: 30rem) {
+  .inner {
+    gap: var(--space-2);
+  }
+
+  .brand {
+    font-size: var(--text-base);
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .menuButton {
+    justify-content: center;
+    min-width: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .menuText {
+    display: none;
+  }
+
+  .preferences {
+    gap: 0;
+  }
+}

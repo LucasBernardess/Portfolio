@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucas Eduardo Bernardes | Desenvolvimento e pesquisa</title>
+    <meta
+      name="description"
+      content="Portfólio de Lucas Eduardo Bernardes: engenheiro de software e pesquisador em sistemas de busca e de recomendação. Experiência, projetos e publicações."
+    />
+    <meta name="author" content="Lucas Eduardo Bernardes" />
+    <meta name="theme-color" content="#0c1a1c" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!--
+      Aplica o tema antes da primeira pintura, evitando o "piscar" do tema errado.
+      Mesma regra de src/theme/detectTheme.ts: escolha salva ou preferência do sistema.
+    -->
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('portfolio.theme');
+        } catch (error) {
+          theme = null;
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <!-- Open Graph: pré-visualização ao compartilhar o link -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Lucas Eduardo Bernardes | Desenvolvimento e pesquisa" />
+    <meta
+      property="og:description"
+      content="Engenheiro de software e pesquisador em sistemas de busca e de recomendação."
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+  </head>
+  <body>
+    <noscript>Ative o JavaScript para ver este portfólio.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

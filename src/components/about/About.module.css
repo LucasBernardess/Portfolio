@@ -1,0 +1,68 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  line-height: 1.65;
+}
+
+/* O primeiro parágrafo apresenta o todo; os seguintes detalham cada frente */
+.summary p:first-child {
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+/* Fatos rápidos em grade de duas colunas, separados do texto por uma linha */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+}
+
+.fact {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.factLabel {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.factValue {
+  font-weight: 600;
+}
+
+.resumeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 30rem) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

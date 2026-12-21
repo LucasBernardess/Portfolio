@@ -1,0 +1,57 @@
+.emailLabel {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+/* O e-mail é o canal principal: tamanho de título e quebra segura em telas pequenas */
+.email {
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-size: clamp(1.5rem, 1rem + 2.6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-mark);
+  text-decoration-thickness: 0.18em;
+  text-underline-offset: 0.12em;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  color: var(--color-accent);
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+}
+
+.channelIcon {
+  grid-row: span 2;
+  margin-top: 2px;
+  color: var(--color-ink);
+}
+
+.channelLabel {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.channelLink {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

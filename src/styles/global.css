@@ -1,0 +1,217 @@
+/*
+ * Estilos globais: tokens de design, reset leve e utilitários.
+ *
+ * Paleta em verde-água sobre fundos esverdeados, com dois temas. O tema vem do
+ * atributo `data-theme` do <html>, definido antes da pintura por um script no
+ * index.html e depois mantido pelo ThemeProvider. O amarelo de marca-texto
+ * destaca os termos buscados, como numa página de resultados.
+ */
+
+:root {
+  /* Tema claro: cinza-esverdeado suave, sem branco puro */
+  --color-paper: #dde7e4; /* fundo da página */
+  --color-surface: #e8efed; /* painéis e cartões */
+  --color-surface-raised: #f1f6f4; /* elementos sobre painéis */
+  --color-ink: #0f2b2d; /* texto principal */
+  --color-ink-muted: #405957; /* texto secundário */
+  --color-rule: #c2d3cf; /* linhas e bordas */
+  --color-accent: #0a6b62; /* verde-água: links e ações */
+  --color-accent-strong: #07524b; /* hover e estados pressionados */
+  --color-on-accent: #f2fbf9; /* texto sobre a cor de destaque */
+  --color-accent-soft: #c6e3dd; /* fundos suaves: etiquetas, trilhos */
+  --color-visited: #5a3f9e; /* link externo já visitado */
+  --color-mark: #f6d870; /* marca-texto dos termos buscados */
+  --color-on-mark: #0f2b2d;
+
+  --gradient-hero: linear-gradient(140deg, #b6d6cf 0%, #cde1dc 42%, #dde7e4 100%);
+  --shadow-panel: 0 1px 0 rgb(15 43 45 / 0.05), 0 16px 36px -16px rgb(15 43 45 / 0.28);
+
+  /* Fundos das ilustrações dos projetos */
+  --visual-app: #cbbfee; /* lilás do RayV */
+  --visual-website: #0f8a4f; /* verde da VitaLink */
+  --visual-research: #c4ddd7; /* artigos: verde-água do portfólio */
+
+  color-scheme: light;
+}
+
+/* Tema escuro: verde-água profundo, quase preto */
+[data-theme='dark'] {
+  --color-paper: #0c1a1c;
+  --color-surface: #122a2c;
+  --color-surface-raised: #183739;
+  --color-ink: #e4f1ee;
+  --color-ink-muted: #9fbab6;
+  --color-rule: #24464a;
+  --color-accent: #3cc4b0;
+  --color-accent-strong: #74dccb;
+  --color-on-accent: #062320;
+  --color-accent-soft: #15403f;
+  --color-visited: #a99be6;
+  --color-mark: #f2cf63;
+  --color-on-mark: #10201f;
+
+  --gradient-hero: linear-gradient(140deg, #11504b 0%, #0f3a3a 40%, #0c1a1c 100%);
+  --shadow-panel: 0 1px 0 rgb(0 0 0 / 0.2), 0 18px 40px -18px rgb(0 0 0 / 0.65);
+
+  --visual-app: #3a3166;
+  --visual-website: #0b6b3d;
+  --visual-research: #10302f;
+
+  color-scheme: dark;
+}
+
+:root {
+  /* Tipografia */
+  --font-sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+
+  /* Escala tipográfica baseada na escala clássica (12, 14, 16, 18, 21, 24, 36, 48, 72) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3rem;
+  --text-display: clamp(3rem, 1.6rem + 5.6vw, 5.5rem);
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --content-width: 74rem;
+  --measure: 64ch;
+  --header-height: 4rem;
+
+  /* Raios: maiores em superfícies grandes, menores em elementos pequenos */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset leve */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Compensa o cabeçalho fixo ao pular para uma âncora. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+mark {
+  background: var(--color-mark);
+  color: var(--color-on-mark);
+  padding-inline: 0.08em;
+  border-radius: 2px;
+}
+
+/* Foco sempre visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--color-mark);
+  color: var(--color-on-mark);
+}
+
+/* Esconde visualmente, mas mantém o conteúdo para leitores de tela */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Corta todas as animações e transições para quem pediu menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Alvos de foco programático (ex.: o <main> do link "pular para o conteúdo") não precisam de contorno */
+[tabindex='-1']:focus {
+  outline: none;
+}
